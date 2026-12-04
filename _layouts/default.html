@@ -11,14 +11,26 @@
 <!-- Redirect old portfolio pages to new website -->
 <script>
   (function () {
+    // Only redirect on the published Cornell website
+    if (window.location.hostname !== "cornell-mae-ug.github.io") {
+      return;
+    }
+
     const oldBase = "/fa25-portfolio-allisonkn";
     const newSite = "https://allisonkn.github.io";
-
     const oldPath = window.location.pathname;
 
-    const newPath = oldPath.startsWith(oldBase + "/") || oldPath === oldBase
+    const newPath = oldPath.startsWith(oldBase)
       ? oldPath.slice(oldBase.length)
       : oldPath;
+
+    // Keep the MAE 3260 project on the Cornell website
+    if (
+      newPath === "/projects/2026-eddy-current-braking" ||
+      newPath.startsWith("/projects/2026-eddy-current-braking/")
+    ) {
+      return;
+    }
 
     window.location.replace(
       newSite + (newPath || "/") +
