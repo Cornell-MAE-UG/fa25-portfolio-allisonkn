@@ -26,11 +26,13 @@
 
     // Keep the MAE 3260 project on the Cornell website
     if (
-      newPath === "/projects/2026-eddy-current-braking" ||
-      newPath.startsWith("/projects/2026-eddy-current-braking/")
-    ) {
-      return;
-    }
+  newPath === "/projects/2026-eddy-current-braking" ||
+  newPath.startsWith("/projects/2026-eddy-current-braking/") ||
+  newPath === "/projects/2026-engineering-ethics" ||
+  newPath.startsWith("/projects/2026-engineering-ethics/")
+) {
+  return;
+}
 
     window.location.replace(
       newSite + (newPath || "/") +
