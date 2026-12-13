@@ -25,6 +25,7 @@
       : oldPath;
 
     // Keep the MAE 3260 project on the Cornell website
+    if (/^\/projects\/2026-blade-design(?:\/|$)/.test(newPath)) return;
     if (
   newPath === "/projects/2026-eddy-current-braking" ||
   newPath.startsWith("/projects/2026-eddy-current-braking/") ||
